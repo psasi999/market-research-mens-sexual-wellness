@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sexual Wellness Market — and the Taboo Holding It Back</title>
+
+<!-- Fonts: Cormorant (display serif) + IBM Plex Sans (body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ===========================================
+   CSS CUSTOM PROPERTIES — Dark Botanical theme
+   =========================================== */
+:root {
+    --bg-primary: #0f0f0f;
+    --panel: #171512;
+    --text-primary: #e8e4df;
+    --text-secondary: #9a9590;
+    --text-dim: #6d6862;
+    --accent-warm: #d4a574;
+    --accent-pink: #e8b4b8;
+    --accent-gold: #c9b896;
+    --accent-track: #322c25;
+
+    --font-display: 'Cormorant', serif;
+    --font-body: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration-normal: 0.7s;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ===========================================
+   PASTE: viewport-base.css (mandatory, full contents)
+   =========================================== */
+html, body {
+    width: 100%; height: 100%; margin: 0; overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-stage {
+    position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+    overflow: hidden; transform-origin: 0 0; background: var(--slide-bg, #fff);
+}
+.slide {
+    position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden;
+    display: block; visibility: hidden; opacity: 0; pointer-events: none;
+    background: var(--slide-bg, #fff);
+    transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.slide.active, .slide.visible { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+img, video, canvas, svg { max-width: 100%; max-height: 100%; }
+.deck-controls { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 1000; }
+@media print {
+    html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
+    .deck-viewport { position: static; overflow: visible; background: #fff; }
+    .deck-stage { position: static; width: auto; height: auto; transform: none !important; background: none; }
+    .slide {
+        position: relative; display: block !important; visibility: visible !important;
+        opacity: 1 !important; pointer-events: auto !important; width: 1920px; height: 1080px;
+        break-after: page; page-break-after: always;
+    }
+    .slide:last-child { break-after: auto; page-break-after: auto; }
+    .deck-controls { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+}
+
+/* ===========================================
+   SLIDE BASE
+   =========================================== */
+.slide {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+}
+.grain {
+    position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0px, transparent 1px, transparent 2px);
+}
+.orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+
+.slide-content {
+    position: relative; z-index: 2; height: 100%;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 160px;
+}
+.kicker {
+    font-family: var(--font-body); font-size: 19px; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--accent-gold); margin-bottom: 30px; display: flex; align-items: center; gap: 16px;
+}
+.kicker::before { content: ''; display: inline-block; width: 40px; height: 1px; background: var(--accent-gold); }
+
+h1.deck-title {
+    font-family: var(--font-display); font-weight: 600; font-size: 112px; line-height: 1.05;
+    color: var(--text-primary); max-width: 1350px;
+}
+h1.deck-title em { font-style: italic; font-weight: 500; color: var(--accent-warm); }
+
+h2.slide-title {
+    font-family: var(--font-display); font-weight: 600; font-size: 78px; line-height: 1.12;
+    color: var(--text-primary); max-width: 1450px; margin-bottom: 8px;
+}
+h2.slide-title em { font-style: italic; font-weight: 500; color: var(--accent-warm); }
+
+.sub { font-size: 25px; font-weight: 300; color: var(--text-secondary); max-width: 900px; line-height: 1.65; margin-top: 30px; }
+
+.meta {
+    position: absolute; bottom: 66px; left: 160px; right: 160px;
+    display: flex; justify-content: space-between; font-size: 15px; color: var(--text-dim);
+    letter-spacing: .08em; border-top: 1px solid rgba(232,228,223,.12); padding-top: 22px;
+    font-family: var(--font-mono);
+}
+.page-num { position: absolute; bottom: 66px; right: 160px; font-family: var(--font-mono); font-size: 15px; color: var(--text-dim); letter-spacing: .08em; }
+
+.source-note {
+    position: absolute; bottom: 66px; left: 160px; font-size: 14px; color: var(--text-dim);
+    font-family: var(--font-mono); letter-spacing: .02em; max-width: 900px; line-height: 1.5;
+}
+
+/* ===========================================
+   ENTRANCE ANIMATIONS
+   =========================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity var(--duration-normal) var(--ease-out-expo), transform var(--duration-normal) var(--ease-out-expo);
+}
+.slide:not(.active) .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+}
+.slide.visible .reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+.reveal:nth-child(1) { transition-delay: .08s; }
+.reveal:nth-child(2) { transition-delay: .18s; }
+.reveal:nth-child(3) { transition-delay: .32s; }
+.reveal:nth-child(4) { transition-delay: .46s; }
+.reveal:nth-child(5) { transition-delay: .6s; }
+
+.reveal-scale {
+    opacity: 0;
+    transform: scale(.88);
+    transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+}
+.slide:not(.active) .reveal-scale {
+    opacity: 0;
+    transform: scale(.88);
+}
+.slide.visible .reveal-scale {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* stat tile / card stagger (children of a grid) */
+.stagger-grid > * {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+}
+.slide:not(.active) .stagger-grid > * {
+    opacity: 0;
+    transform: translateY(24px);
+}
+.slide.visible .stagger-grid > *:nth-child(1) { transition-delay: .24s; }
+.slide.visible .stagger-grid > *:nth-child(2) { transition-delay: .36s; }
+.slide.visible .stagger-grid > *:nth-child(3) { transition-delay: .48s; }
+.slide.visible .stagger-grid > *:nth-child(4) { transition-delay: .6s; }
+.slide.visible .stagger-grid > *:nth-child(5) { transition-delay: .72s; }
+.slide.visible .stagger-grid > * {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===========================================
+   SLIDE 1 — TITLE
+   =========================================== */
+.title-slide .orb-1 { width: 900px; height: 900px; top: -320px; right: -260px; background: radial-gradient(circle, var(--accent-pink), transparent 70%); opacity: .5; }
+.title-slide .orb-2 { width: 700px; height: 700px; bottom: -280px; left: -200px; background: radial-gradient(circle, var(--accent-warm), transparent 70%); opacity: .32; }
+.title-slide .vline { position: absolute; left: 110px; top: 120px; bottom: 120px; width: 1px; background: linear-gradient(180deg, transparent, var(--accent-warm), transparent); opacity: .4; }
+
+/* ===========================================
+   SLIDE 2 — MARKET SIZE (bar chart)
+   =========================================== */
+.market-row { display: flex; align-items: flex-end; gap: 160px; margin-top: 64px; }
+.big-figures { display: flex; align-items: baseline; gap: 40px; }
+.fig { font-family: var(--font-display); font-weight: 600; font-size: 168px; line-height: 1; color: var(--text-primary); }
+.fig.accent { color: var(--accent-warm); }
+.fig-arrow { font-size: 64px; color: var(--text-dim); font-family: var(--font-display); }
+.fig-label { font-family: var(--font-mono); font-size: 16px; color: var(--text-secondary); letter-spacing: .1em; text-transform: uppercase; margin-top: 12px; }
+.cagr-badge {
+    display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--accent-warm);
+    border-radius: 999px; padding: 12px 26px; font-family: var(--font-mono); font-size: 18px;
+    color: var(--accent-warm); letter-spacing: .04em; margin-top: 36px;
+}
+.chart-wrap { display: flex; align-items: flex-end; gap: 56px; height: 380px; }
+.bar-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.bar { width: 108px; border-radius: 10px 10px 0 0; background: linear-gradient(180deg, var(--accent-warm), #a9754a); position: relative; }
+.bar.dim { background: linear-gradient(180deg, var(--accent-track), #241f19); }
+.bar-value { font-family: var(--font-mono); font-size: 20px; color: var(--text-primary); margin-bottom: 14px; }
+.bar-year { font-family: var(--font-mono); font-size: 16px; color: var(--text-secondary); margin-top: 16px; letter-spacing: .06em; }
+
+/* ===========================================
+   SLIDE 3 — MEN'S SEGMENT (donut)
+   =========================================== */
+.segment-row { display: flex; align-items: center; gap: 130px; margin-top: 44px; }
+.donut-wrap { position: relative; width: 380px; height: 380px; flex-shrink: 0; }
+.donut {
+    width: 100%; height: 100%; border-radius: 50%;
+    background: conic-gradient(var(--accent-warm) 0% 62.3%, var(--accent-track) 62.3% 100%);
+}
+.donut::after {
+    content: ''; position: absolute; inset: 58px; border-radius: 50%; background: var(--bg-primary);
+}
+.donut-center {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2;
+}
+.donut-pct { font-family: var(--font-display); font-weight: 600; font-size: 88px; color: var(--accent-warm); line-height: 1; }
+.donut-sub { font-family: var(--font-mono); font-size: 15px; color: var(--text-secondary); letter-spacing: .1em; margin-top: 8px; text-transform: uppercase; }
+.legend { display: flex; flex-direction: column; gap: 18px; margin-top: 28px; }
+.legend-item { display: flex; align-items: center; gap: 14px; font-size: 18px; color: var(--text-secondary); font-family: var(--font-mono); }
+.legend-dot { width: 12px; height: 12px; border-radius: 50%; }
+.legend-dot.men { background: var(--accent-warm); }
+.legend-dot.women { background: var(--accent-track); }
+.segment-stats { display: flex; flex-direction: column; gap: 30px; }
+.segment-stat-num { font-family: var(--font-display); font-weight: 600; font-size: 92px; color: var(--text-primary); line-height: 1; }
+.segment-stat-num .unit { color: var(--accent-warm); }
+.segment-stat-label { font-family: var(--font-mono); font-size: 16px; color: var(--text-secondary); letter-spacing: .08em; text-transform: uppercase; margin-top: 10px; }
+
+/* ===========================================
+   SLIDE 4 — STIGMA STAT GRID
+   =========================================== */
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; margin-top: 56px; }
+.stat-tile {
+    background: var(--panel); border: 1px solid rgba(232,228,223,.08); border-radius: 18px;
+    padding: 44px 34px; display: flex; flex-direction: column; gap: 18px; position: relative; overflow: hidden;
+}
+.stat-tile::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--accent-warm);
+}
+.stat-num { font-family: var(--font-display); font-weight: 600; font-size: 92px; color: var(--accent-warm); line-height: 1; }
+.stat-desc { font-size: 19px; color: var(--text-secondary); line-height: 1.5; font-weight: 300; }
+
+/* ===========================================
+   SLIDE 5 — PRODUCT CARDS
+   =========================================== */
+.card-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; margin-top: 54px; }
+.product-card {
+    background: var(--panel); border: 1px solid rgba(232,228,223,.08); border-radius: 18px;
+    padding: 36px 28px; display: flex; flex-direction: column; gap: 20px; min-height: 340px;
+}
+.product-num { font-family: var(--font-mono); font-size: 15px; color: var(--accent-warm); letter-spacing: .1em; }
+.product-name { font-family: var(--font-display); font-weight: 600; font-size: 34px; line-height: 1.15; color: var(--text-primary); }
+.product-desc { font-size: 16.5px; color: var(--text-secondary); line-height: 1.55; font-weight: 300; margin-top: auto; }
+.closing-line { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 30px; color: var(--accent-warm); margin-top: 46px; }
+
+/* ===========================================
+   DECK CONTROLS (nav dots + arrows) — outside slide design system
+   =========================================== */
+.deck-controls { display: flex; align-items: center; gap: 22px; background: rgba(15,15,15,.7); backdrop-filter: blur(10px); padding: 12px 22px; border-radius: 999px; border: 1px solid rgba(232,228,223,.12); }
+.nav-btn { background: none; border: none; color: var(--text-secondary); font-size: 20px; cursor: pointer; font-family: var(--font-mono); padding: 4px 8px; transition: color .2s; }
+.nav-btn:hover { color: var(--accent-warm); }
+.nav-dots { display: flex; gap: 10px; }
+.nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-dim); cursor: pointer; transition: all .3s var(--ease-out-expo); border: none; padding: 0; }
+.nav-dot.active { background: var(--accent-warm); width: 22px; border-radius: 4px; }
+
+/* ===========================================
+   INLINE EDITING (default post-draft affordance)
+   =========================================== */
+.edit-hotzone { position: fixed; top: 0; left: 0; width: 80px; height: 80px; z-index: 10000; cursor: pointer; }
+.edit-toggle {
+    position: fixed; top: 18px; left: 18px; z-index: 10001; width: 42px; height: 42px; border-radius: 50%;
+    background: var(--panel); border: 1px solid rgba(232,228,223,.2); color: var(--accent-warm);
+    font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+    opacity: 0; pointer-events: none; transition: opacity .3s ease;
+}
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+body.edit-mode [contenteditable="true"] { outline: 1px dashed rgba(212,165,116,.5); outline-offset: 4px; cursor: text; }
+.save-toast {
+    position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--panel); color: var(--accent-warm); font-family: var(--font-mono); font-size: 14px;
+    padding: 10px 20px; border-radius: 8px; border: 1px solid rgba(212,165,116,.3); opacity: 0;
+    transition: opacity .3s, transform .3s; pointer-events: none; z-index: 10002;
+}
+.save-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ===========================================
+   LASER POINTER (presentation mode)
+   =========================================== */
+.laser-pointer {
+    position: fixed; z-index: 10003; pointer-events: none;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: radial-gradient(circle, #ff4444 0%, #ff0000 70%, transparent 100%);
+    box-shadow: 0 0 8px #ff0000, 0 0 16px rgba(255,0,0,.6), 0 0 24px rgba(255,0,0,.3);
+    opacity: 0; transform: translate(-50%, -50%) scale(0);
+    transition: opacity .1s ease, transform .1s ease;
+    pointer-events: none;
+}
+.laser-pointer.active { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+  <main class="deck-stage" id="deckStage">
+
+    <!-- ============ SLIDE 1 — TITLE ============ -->
+    <section class="slide active title-slide">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="grain"></div>
+      <div class="vline"></div>
+      <div class="slide-content">
+        <div class="kicker reveal">Market Opportunity Review</div>
+        <h1 class="deck-title reveal" contenteditable="false">The Sexual Wellness Market — <em>and the Taboo</em> Holding It Back</h1>
+        <p class="sub reveal" contenteditable="false">A category worth tens of billions is still whispered about. That silence is where the opportunity lives — especially for men.</p>
+      </div>
+      <div class="meta">
+        <span contenteditable="false">Internal Review</span>
+        <span contenteditable="false">July 2026</span>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 2 — MARKET SIZE ============ -->
+    <section class="slide">
+      <div class="grain"></div>
+      <div class="orb" style="width:700px;height:700px;top:-260px;left:60%;background:radial-gradient(circle,var(--accent-pink),transparent 70%);opacity:.22;"></div>
+      <div class="slide-content">
+        <div class="kicker reveal">01 — Market Size</div>
+        <h2 class="slide-title reveal" contenteditable="false">A Market Already Worth Billions — <em>Growing Fast</em></h2>
+
+        <div class="market-row">
+          <div class="reveal">
+            <div class="chart-wrap">
+              <div class="bar-col">
+                <div class="bar-value" contenteditable="false">$46.4B</div>
+                <div class="bar dim" style="height:236px;"></div>
+                <div class="bar-year" contenteditable="false">2026</div>
+              </div>
+              <div class="bar-col">
+                <div class="bar-value" contenteditable="false">$73.3B</div>
+                <div class="bar" style="height:374px;"></div>
+                <div class="bar-year" contenteditable="false">2032 (proj.)</div>
+              </div>
+            </div>
+          </div>
+          <div class="reveal">
+            <div class="cagr-badge" contenteditable="false">↗ 7.9% CAGR, 2026–2032</div>
+            <p class="sub" style="margin-top:26px;max-width:520px;font-size:21px;" contenteditable="false">Global sexual wellness spend is compounding faster than most consumer health categories — and forecasts still likely understate demand hidden by stigma.</p>
+          </div>
+        </div>
+      </div>
+      <div class="source-note" contenteditable="false">Source: Technavio, Straits Research &amp; Coherent Market Insights — global sexual wellness market forecasts, 2026</div>
+      <div class="page-num">02 / 05</div>
+    </section>
+
+    <!-- ============ SLIDE 3 — MEN'S SEGMENT ============ -->
+    <section class="slide">
+      <div class="grain"></div>
+      <div class="orb" style="width:800px;height:800px;bottom:-320px;right:-220px;background:radial-gradient(circle,var(--accent-warm),transparent 70%);opacity:.22;"></div>
+      <div class="slide-content">
+        <div class="kicker reveal">02 — Segment Breakdown</div>
+        <h2 class="slide-title reveal" contenteditable="false">Men Are Already the Biggest Buyer — <em>and the Fastest-Growing</em></h2>
+
+        <div class="segment-row">
+          <div class="donut-wrap reveal-scale">
+            <div class="donut"></div>
+            <div class="donut-center">
+              <div class="donut-pct" contenteditable="false">62%</div>
+              <div class="donut-sub" contenteditable="false">of global market</div>
+            </div>
+          </div>
+          <div class="reveal">
+            <div class="legend">
+              <div class="legend-item"><span class="legend-dot men"></span><span contenteditable="false">Men's segment — 62.3% share</span></div>
+              <div class="legend-item"><span class="legend-dot women"></span><span contenteditable="false">Women's segment — 37.7% share</span></div>
+            </div>
+            <div class="segment-stats" style="margin-top:38px;">
+              <div>
+                <div class="segment-stat-num" contenteditable="false">~$29<span class="unit">B</span></div>
+                <div class="segment-stat-label" contenteditable="false">Men's segment value, 2026</div>
+              </div>
+              <div>
+                <div class="segment-stat-num" contenteditable="false">7.7<span class="unit">%</span></div>
+                <div class="segment-stat-label" contenteditable="false">Fastest CAGR of any segment</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="source-note" contenteditable="false">Source: sexual wellness market segmentation reports, 2026 — male segment share and CAGR</div>
+      <div class="page-num">03 / 05</div>
+    </section>
+
+    <!-- ============ SLIDE 4 — TABOO / STIGMA ============ -->
+    <section class="slide">
+      <div class="grain"></div>
+      <div class="slide-content">
+        <div class="kicker reveal">03 — Why It's Underserved</div>
+        <h2 class="slide-title reveal" contenteditable="false">Stigma Isn't Killing Demand. <em>It's Hiding It.</em></h2>
+
+        <div class="stat-grid stagger-grid">
+          <div class="stat-tile">
+            <div class="stat-num" contenteditable="false">46%</div>
+            <div class="stat-desc" contenteditable="false">of men say sex-related concerns are what they're <em>most</em> uncomfortable discussing with a doctor — 2x any other topic</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-num" contenteditable="false">51%</div>
+            <div class="stat-desc" contenteditable="false">of young men are embarrassed to raise a sexual problem with their doctor at all</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-num" contenteditable="false">2 in 5</div>
+            <div class="stat-desc" contenteditable="false">sexually active men have had a sexual health problem — only half saw a professional</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-num" contenteditable="false">1 in 3</div>
+            <div class="stat-desc" contenteditable="false">say they're too embarrassed to talk about it with anyone, including their GP</div>
+          </div>
+        </div>
+      </div>
+      <div class="source-note" contenteditable="false">Source: international patient surveys on men's sexual health disclosure, cited 2022–2026</div>
+      <div class="page-num">04 / 05</div>
+    </section>
+
+    <!-- ============ SLIDE 5 — PRODUCT WHITE SPACE ============ -->
+    <section class="slide">
+      <div class="grain"></div>
+      <div class="orb" style="width:750px;height:750px;top:-300px;left:-200px;background:radial-gradient(circle,var(--accent-pink),transparent 70%);opacity:.2;"></div>
+      <div class="slide-content">
+        <div class="kicker reveal">04 — Where to Play</div>
+        <h2 class="slide-title reveal" contenteditable="false">Five Categories Ready for a Brand <em>Unafraid to Say It</em></h2>
+
+        <div class="card-grid stagger-grid">
+          <div class="product-card">
+            <div class="product-num" contenteditable="false">01</div>
+            <div class="product-name" contenteditable="false">Discreet Telehealth</div>
+            <div class="product-desc" contenteditable="false">ED &amp; PE consults with prescriptions shipped in plain packaging — no waiting room required.</div>
+          </div>
+          <div class="product-card">
+            <div class="product-num" contenteditable="false">02</div>
+            <div class="product-name" contenteditable="false">At-Home Hormone Testing</div>
+            <div class="product-desc" contenteditable="false">Testosterone &amp; fertility test kits that skip the awkward in-person conversation entirely.</div>
+          </div>
+          <div class="product-card">
+            <div class="product-num" contenteditable="false">03</div>
+            <div class="product-name" contenteditable="false">Clinically-Backed Supplements</div>
+            <div class="product-desc" contenteditable="false">Stamina, libido, and performance formulas positioned as wellness, not shame.</div>
+          </div>
+          <div class="product-card">
+            <div class="product-num" contenteditable="false">04</div>
+            <div class="product-name" contenteditable="false">Performance Wearables</div>
+            <div class="product-desc" contenteditable="false">Biofeedback devices for control and confidence training, tracked privately.</div>
+          </div>
+          <div class="product-card">
+            <div class="product-num" contenteditable="false">05</div>
+            <div class="product-name" contenteditable="false">Subscription Essentials</div>
+            <div class="product-desc" contenteditable="false">Delay sprays, lubricants &amp; condoms on auto-ship — unbranded boxes, no drugstore aisle.</div>
+          </div>
+        </div>
+        <p class="closing-line reveal" contenteditable="false">The opportunity isn't the taboo — it's who's brave enough to break it.</p>
+      </div>
+      <div class="page-num">05 / 05</div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Deck controls: nav dots + arrows, outside the slide design system -->
+<div class="deck-controls">
+  <button class="nav-btn" id="prevBtn" aria-label="Previous slide">←</button>
+  <div class="nav-dots" id="navDots"></div>
+  <button class="nav-btn" id="nextBtn" aria-label="Next slide">→</button>
+</div>
+
+<!-- Inline editing affordance -->
+<div class="edit-hotzone" id="editHotzone"></div>
+<button class="edit-toggle" id="editToggle" title="Edit mode (E)">✏️</button>
+<div class="save-toast" id="saveToast">Saved</div>
+<div class="laser-pointer" id="laserPointer"></div>
+
+<script>
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   =========================================== */
+class SlidePresentation {
+    constructor() {
+        this.slides = document.querySelectorAll('.slide');
+        this.currentSlide = 0;
+        this.stage = document.getElementById('deckStage');
+        this.dotsContainer = document.getElementById('navDots');
+        this.buildDots();
+        this.setupStageScale();
+        this.setupKeyboardNav();
+        this.setupTouchNav();
+        this.setupButtons();
+        const hashSlide = parseInt(location.hash.replace('#', ''), 10);
+        this.showSlide(!isNaN(hashSlide) ? hashSlide - 1 : 0);
+    }
+    buildDots() {
+        this.slides.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.className = 'nav-dot';
+            dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+            dot.addEventListener('click', () => this.showSlide(i));
+            this.dotsContainer.appendChild(dot);
+        });
+    }
+    setupStageScale() {
+        const scale = () => {
+            const factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+            const x = (window.innerWidth - 1920 * factor) / 2;
+            const y = (window.innerHeight - 1080 * factor) / 2;
+            this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+        };
+        scale();
+        window.addEventListener('resize', scale);
+    }
+    setupKeyboardNav() {
+        document.addEventListener('keydown', (e) => {
+            if (document.activeElement && document.activeElement.getAttribute('contenteditable') === 'true') return;
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); this.showSlide(this.currentSlide + 1); }
+            if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); this.showSlide(this.currentSlide - 1); }
+        });
+    }
+    setupTouchNav() {
+        let startX = 0;
+        this.stage.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+        this.stage.addEventListener('touchend', (e) => {
+            const diff = e.changedTouches[0].clientX - startX;
+            if (Math.abs(diff) > 60) diff < 0 ? this.showSlide(this.currentSlide + 1) : this.showSlide(this.currentSlide - 1);
+        }, { passive: true });
+        let wheelLock = false;
+        window.addEventListener('wheel', (e) => {
+            if (wheelLock) return;
+            if (Math.abs(e.deltaY) > 30) {
+                wheelLock = true;
+                e.deltaY > 0 ? this.showSlide(this.currentSlide + 1) : this.showSlide(this.currentSlide - 1);
+                setTimeout(() => wheelLock = false, 700);
+            }
+        }, { passive: true });
+    }
+    setupButtons() {
+        document.getElementById('prevBtn').addEventListener('click', () => this.showSlide(this.currentSlide - 1));
+        document.getElementById('nextBtn').addEventListener('click', () => this.showSlide(this.currentSlide + 1));
+    }
+    showSlide(index) {
+        this.currentSlide = Math.max(0, Math.min(index, this.slides.length - 1));
+        this.slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === this.currentSlide);
+            slide.classList.toggle('visible', i === this.currentSlide);
+        });
+        document.querySelectorAll('.nav-dot').forEach((dot, i) => dot.classList.toggle('active', i === this.currentSlide));
+    }
+}
+const presentation = new SlidePresentation();
+
+/* ===========================================
+   INLINE EDITING
+   =========================================== */
+const editor = {
+    isActive: false,
+    storageKey: 'mens-wellness-deck-edits',
+    editableSelector: '[contenteditable]',
+    toggleEditMode() {
+        this.isActive = !this.isActive;
+        document.body.classList.toggle('edit-mode', this.isActive);
+        document.getElementById('editToggle').classList.toggle('active', this.isActive);
+        document.querySelectorAll(this.editableSelector).forEach(el => el.setAttribute('contenteditable', this.isActive ? 'true' : 'false'));
+    },
+    save() {
+        const data = {};
+        document.querySelectorAll('[data-edit-id]').forEach(el => data[el.dataset.editId] = el.innerHTML);
+        // Assign ids on the fly if missing, then persist all editable content
+        let idx = 0;
+        document.querySelectorAll(this.editableSelector).forEach(el => {
+            if (!el.dataset.editId) el.dataset.editId = 'el-' + (idx++);
+            data[el.dataset.editId] = el.innerHTML;
+        });
+        localStorage.setItem(this.storageKey, JSON.stringify(data));
+        this.showToast('Saved');
+    },
+    restore() {
+        const raw = localStorage.getItem(this.storageKey);
+        if (!raw) return;
+        try {
+            const data = JSON.parse(raw);
+            let idx = 0;
+            document.querySelectorAll(this.editableSelector).forEach(el => {
+                if (!el.dataset.editId) el.dataset.editId = 'el-' + (idx++);
+                if (data[el.dataset.editId] !== undefined) el.innerHTML = data[el.dataset.editId];
+            });
+        } catch (e) {}
+    },
+    showToast(msg) {
+        const toast = document.getElementById('saveToast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 1600);
+    },
+    exportHTML() {
+        const clone = document.documentElement.cloneNode(true);
+        const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'mens-sexual-wellness-market.html';
+        a.click();
+        URL.revokeObjectURL(a.href);
+    }
+};
+editor.restore();
+
+document.getElementById('editToggle').addEventListener('click', () => editor.toggleEditMode());
+const hotzone = document.getElementById('editHotzone');
+const editToggle = document.getElementById('editToggle');
+let hideTimeout = null;
+hotzone.addEventListener('mouseenter', () => { clearTimeout(hideTimeout); editToggle.classList.add('show'); });
+hotzone.addEventListener('mouseleave', () => { hideTimeout = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400); });
+editToggle.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
+editToggle.addEventListener('mouseleave', () => { hideTimeout = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400); });
+hotzone.addEventListener('click', () => editor.toggleEditMode());
+
+document.addEventListener('keydown', (e) => {
+    if ((e.key === 'e' || e.key === 'E') && !(document.activeElement && document.activeElement.getAttribute('contenteditable') === 'true')) {
+        editor.toggleEditMode();
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+        e.preventDefault();
+        editor.save();
+    }
+    if ((e.key === 'l' || e.key === 'L') && !(document.activeElement && document.activeElement.getAttribute('contenteditable') === 'true')) {
+        laserPointer.toggle();
+    }
+});
+
+/* ===========================================
+   LASER POINTER CONTROLLER
+   =========================================== */
+const laserPointer = {
+    isActive: false,
+    el: document.getElementById('laserPointer'),
+    hideTimeout: null,
+
+    toggle() {
+        this.isActive = !this.isActive;
+        if (!this.isActive) {
+            this.el.classList.remove('active');
+            clearTimeout(this.hideTimeout);
+        }
+    },
+
+    show(x, y) {
+        if (!this.isActive) return;
+        this.el.style.left = x + 'px';
+        this.el.style.top = y + 'px';
+        this.el.classList.add('active');
+        clearTimeout(this.hideTimeout);
+        this.hideTimeout = setTimeout(() => {
+            if (this.isActive) this.el.classList.remove('active');
+        }, 1500);
+    }
+};
+
+document.addEventListener('mousemove', (e) => {
+    laserPointer.show(e.clientX, e.clientY);
+});
+</script>
+</body>
+</html>
